@@ -144,17 +144,118 @@ Conservancy Application Questions:
   - Tracking credentials. A registry, which is a plain git repository of one
     small file per member, records each token issued to each member with its
     expiry date, so that nothing is forgotten when someone leaves. A report
-    lists what is held and what is due.
+    lists what is held and what is due. We plan to extend it to shared
+    credentials that belong to no member, such as a package registry's
+    publish token, and to send scheduled reminders, so that an expiring
+    token raises a warning before a release fails.
   - Succession. Two named roles, an OWNER (usually the founder) and a DEPUTY,
     hold the keys. A written procedure covers handover when one of them
     leaves, and a second, stronger procedure rebuilds access to the OWNER's
     account from three of five secret shares if the OWNER cannot be reached.
     Which procedure to use, and when, is documented.
 
+  Diagram 1: the life of one member, from first day to last. The member's
+  own machine creates the tokens, because that takes the member's
+  credentials. The registry holds metadata only, never a secret.
+
+   Member               Registry            Administrator             Vault
+      |                     |                     |                     |
+      |                     |                     |                     |
+  == Member runs self-onboard (one script, one run) ==
+      |                     |                     |                     |
+      |                   create tokens, store them                     |
+      |---------------------------------------------------------------->|
+      |  push submit/<id>   |                     |                     |
+      |-------------------->|                     |                     |
+      |                     |   hook notifies     |                     |
+      |                     |....................>|                     |
+      |                     |                     |                     |
+  == Administrator runs approve-member, then dev-onboard ==
+      |                     |                     |                     |
+      |                     |   approve-member    |                     |
+      |                     |<--------------------|                     |
+      |                     |                     | [dev-onboard: own steps]
+      |                     |   status: active    |                     |
+      |                     |<--------------------|                     |
+      |                     |                     |                     |
+  == Daily work ==
+      |                     |                     |                     |
+      |                  dk-with-secret reads tokens                    |
+      |---------------------------------------------------------------->|
+      |                     |                     |                     |
+  == Administrator runs offboard ==
+      |                     |                     |                     |
+      |                     |   offboard <id>     |                     |
+      |                     |<--------------------|                     |
+      |           revoke these tokens             |                     |
+      |<..........................................|                     |
+      | [member revokes each]                     |                     |
+
+  Inviting someone and granting access need credentials that a member's
+  script must never hold, so the administrator's own account does the
+  approval. Each step is drawn in more detail at:
+
+    https://codeberg.org/doikayt/secure-user-mgt/src/branch/main/docs/lifecycle.md
+
+  Diagram 2: creating and storing a member's tokens. Platform-specific
+  plugins (the adapters) make the tokens, and every value goes straight into
+  the vault. Some platforms show a token only once, so if a store fails, the
+  script revokes every token it has made and stops, leaving nothing live
+  that is not safely kept.
+
+      self-onboard               Token adapters                   Vault
+            |                           |                           |
+            |                           |                           |
+  == for each adapter, in file-name order ==
+            |                           |                           |
+            |     run the adapter       |                           |
+            |-------------------------->|                           |
+            |   JSON for tokens made    |                           |
+            |<..........................|                           |
+            |                           |                           |
+  == for each token ==
+            |                           |                           |
+            |            store as Platform Type: Label              |
+            |------------------------------------------------------>|
+            |                           |                           |
+  == if a store fails ==
+            |                           |                           |
+            | revoke all tokens so far  |                           |
+            |-------------------------->|                           |
+            | [stop]                    |                           |
+
+  Diagram 3: succession. The procedure depends on who is leaving or cannot
+  be reached. The strongest case, the OWNER unreachable, is rebuilt from any
+  three of five secret shares held by named people.
+
+    Who is leaving, or cannot be reached?
+    |
+    +-- a member with no special role
+    |     -> offboard <id>: revoke their tokens
+    |
+    +-- the DEPUTY or the OWNER, and a handover is possible
+    |     -> handover procedure: the role passes to a successor
+    |
+    +-- the OWNER, and nobody can reach them
+    |     -> recovery quorum: any 3 of 5 holders combine their shares
+    |        and reach the OWNER's account
+    |
+    +-- a holder of a recovery share
+          -> the five shares are regenerated
+
+  The procedures are in:
+
+    https://codeberg.org/doikayt/secure-user-mgt/src/branch/main/docs/offboarding-the-deputy-or-owner.md
+    https://codeberg.org/doikayt/secure-user-mgt/src/branch/main/docs/multi-sig-bitwarden-acct-recovery.md
+
   The shared secrets live in a Bitwarden organization with separate
   collections for operations and finance. The scripts read secrets only for
   the operations collection, and never read the finance collection. Platforms
   that issue tokens are handled by small plugins, which anyone can write.
+  The code is organized in five small components, and only one of them runs
+  the Bitwarden command line. Its component diagram is at:
+
+    https://codeberg.org/doikayt/secure-user-mgt/src/branch/main/docs/architecture.md
 
   Status: the design is complete and the implementation is under way. The
   first commit was on 2 November 2026. Scripts exist for onboarding, approval,
