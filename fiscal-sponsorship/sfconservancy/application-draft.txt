@@ -6,6 +6,7 @@ Conservancy Application Questions:
     helps ensure that an important tool remains free software and vendor
     neutral, please tell us.
 
+
     Our secure-user-mgt framework is designed to support software development
     teams that want enterprise-grade security discipline without enterprise
     tooling complexity and expense. It is designed to provide:
@@ -21,73 +22,84 @@ Conservancy Application Questions:
 
     Open source projects are an ideal first use case. Volunteers often 
     roll on and off teams, and handling the on/off-boarding  manually 
-    is a time sink. Moreover, leaving a credential of a 
-    no-longer-participating team member can leave the 
-    organization open to loss if the parting is not amicable.
+    is a time sink. Moreover, failure to revoke a credential of a  former
+    contributor can leave the organization open to 
+    loss if the parting is not amicable.
 
 
 *** Why does your project want to join Conservancy?  Specifically, what
     benefits do you expect to take advantage of immediately and within a
     few years?
 
-        - Fiscal sponsorship would enable me to seek grants without the
-          expense of organizing as a 501c3
+            
 
-        - I prefer writing code and working with customers and end users
-          to record keeping -- which I never was great at, so 
-          having some outside help to establish a framework is appealing.
-    
-        - 
-        
-        Beyond the above reasons, which are probably standard 
-        motivations for any developer to seek fiscal sponsorship, 
-        I admire Conservancy's 
-  
-  We would like Conservancy to be our first user as well as our fiscal sponsor.
+        Immediately:
 
-  
+        - Fiscal sponsorship would enable us to seek grants without the expense
+          of organizing as a 501(c)(3). The project is currently led by
+          one person, and its organization, Doikayt, is unincorporated.
 
-  Conservancy's member projects seem to have a great fit with
-  the user profile we had in mind when wes started developing 
-  our framework -- which was initially envisioned as an in-house tool.
+        - Help with record keeping, proper accounting and legal issues,
+          particularly copyright, trademark, contracts, transfer of asset
+          rights, and licensing  (including whether Conservancy would advise
+          copyleft for a project such as ours which intends to build a business
+          around our open source work.)
 
-  As we got further along we realized that many other small software
-  development teams would have the same issue keeping track 
-  of  expiry dates for critical tokens and secrets, and maintaining
+         - Ability to hold funds in an earmarked Conservancy
+          account would also mean that no money sits with an individual.
+
+        - Conservancy's member projects fit the user profile we had in
+          mind when we started developing our security layer: it 
+          began as an in-house tool for our own open source work. 
+
+            - For this reason, we would welcome the opportunity to conduct a
+              pilot 'beta' rollout with any of your member project teams who
+              might be interested in adopting our framework for onboarding and
+              offboarding volunteers, tracking credentials and their expiry
+              dates, and related capabilities described above.
+
+        - Your Outreachy Internship would be ideal for us, as we are currently paying 
+          interns from our personal savings. Meanwhile, we have a 
+          very talented your engineer from Ruwanda who we we are now
+          onboarding, and we would love to him to pay market wage++. He
+          believes in the project so is willing to accept what we can now offer, 
+          but Outreachy would open the door for us to pay him properly.
+          Regardless of your go / no-go on us as a project, if you think it 
+          is worthwhile for Alvin to apply as an individual to Outreachy, we would greatly
+          appreciate the guidance.
+         
+        - Finally: we align fully with your Give Up GitHub campaign! After we
+          learned about Codeberg from your site, we began migrating our
+          repositories and developing materials to guide other
+          development teams through the same process (more below). We want
+          to be part of any campaign that encourages migration to open
+          source.
 
 
-  we developed our 
+        Within a year or two:
 
- the kind of project this was written for:
-  we would imagine that they hold 
+        - Earmarked donations through Conservancy, with its tools and
+          advice on raising funds, and a way for our users to support the
+          project.
 
-package-publishing tokens, 
-  domains and maintainer accounts, and that
-  their maintainers change over time. We would offer, at no charge, a pilot
-  with Conservancy itself and with one or two member projects that choose to
-  take part, in return for valuable feedback on what is confusing or missing. If it
-  proves useful, we would support member projects' security operations on an
-  ongoing basis. That means setting up the vault and registry, running the
-  offboarding and handover procedures when a maintainer leaves, and rehearsing
-  the recovery plan once a year. We would be glad for Conservancy's advice on
-  how to structure this so that being both a member project and a supplier to
-  the other members does not create a conflict.
+        - Mentoring from Conservancy's directors, and its experience
+          with open soruce project leadership, as we formalize a governance
+          structure within Conservancy and recruit a second senior maintainer.
 
-  Immediately we are looking forward to:
+        - A way to take on paid setup and support work for organizations
+          outside Conservancy that can pay, without the project itself
+          becoming a commercial vendor. One option we are considering is a 
+          separate for-profit company that does the paid work, kept at arm's
+          length from the project: it would contribute only through
+          public pull requests, and the project's direction would be set
+          by its leadership committee under a governance structure within
+          Conservancy that we write with its help. Because the founder
+          would belong to both, we would want that structure to require
+          the founder to disclose the interest and step aside from
+          decisions that favor the company. We would value Conservancy's
+          advice on how to structure this.
 
-  - A legal home that can accept grants and donations on the project's behalf.
-    The project is currently run by one person, and its organization (Doikayt)
-    is unincorporated.
-  - Bookkeeping and fund handling, so that no money sits with an individual.
-  - Advice on licensing, including whether Conservancy would prefer copyleft.
-  - A place among projects that have the problem we are trying to solve.
 
-  Within a few years:
-
-  - Fundraising infrastructure and a way for users to support the project.
-  - Help recruiting co-maintainers and writing down a governance model.
-  - A way to take on paid setup and support work for organizations that can
-    pay, without the project itself becoming a commercial vendor.
 
 *** Conservancy does encourage projects to apply to multiple non-profit
     homes to find the best fit.  Does your project have an application
@@ -95,23 +107,29 @@ package-publishing tokens,
     and cons of the various organizations you've applied to?
 
 
-  We applied to tides.org, but a bit prematurely, since it turned out they 
-  requie a $100,000
+    We started an application with tides.org which we never ended up filing. This 
+    was our first non-profit fund raising experience, and the targeting
+    was wrong.  It turned out that Tides requires a $100,000 commitment from other 
+    funders before they will commit to funding.  We've learned to read the fine 
+    print better.
 
+    As far as pros and cons, we think Conservancy is the right home for 
+    this project as its focus is not on the _general_ benefit of 'accelerating social 
+    justice' (in Tides words), but is instead geared  to the _specific_ social benefit
+    of helping emerging organizations build  out an open source commons, and the _specific_
+    social goal of encouraging the adoption of ethical tech.  You can see our depth 
+    of commitment to this not only from our company site pages 
+    [  https://www.doikayt.org/about.html ], but also evident in the wiki we have
+    put together encouraging community curation of ethical tech alternatives:
+    > https://wiki.doikayt.org/index.php/Main_Page
+     
 
-  Before I learned the  on in our fund raising 
-
-  This project has no application pending elsewhere. The organization behind
-  it, Doikayt Mobilization Labs, has approached several general fiscal
-  sponsors for its wider software work: Tides Center, Alliance for Global
-  Justice, TSNE and Movement Strategy Center. [CONFIRM: status of each.] None
-  has accepted us, and none of them is a free software organization.
-
-  We think Conservancy is the right home for this project. The general
-  sponsors focus on social change work and do not offer free software legal
-  expertise or a community of free software maintainers. The cost on our side
-  is that Conservancy asks for a share of funds raised to support its
-  operations, which we understand and accept.
+    The fit seems like a win-win to us.  We have a lot to offer new development 
+    teams joining your portfolio who need security policies and automation support.  
+    At the same time, being able to conduct betas with a friendly sample of our initial
+    overall market, will provide us with valuable feedback. Equally attractive is 
+    Conservancy's ability to provide mentoring around IP issues.
+    
 
 *** Please give a detailed description of the project.
 
@@ -337,7 +355,9 @@ package-publishing tokens,
     services of the software for users) to your user base?  If so, how do
     you structure (or seek to structure) this work?
 
-  Yes, and it is part of why we are applying. We plan to offer a fixed-price
+  Yes, and it is part of why we are applying. 
+
+  We plan to offer a fixed-price
   setup service for teams that can pay: help setting up the vault and
   registry, a rehearsal of the recovery procedures, and support for rotating
   tokens when they expire. For organizations that cannot pay, we give free
@@ -390,9 +410,7 @@ package-publishing tokens,
     lead you to believe your userbase is of a particular size (e.g., post
     counts to your user mailing list)?
 
-  Very few. The project began weeks ago and is not published. Our own
-  organization uses it for its accounts. We do not claim any significant size.
-  [CONFIRM.]
+  Just our own organization. 
 
 *** Please list the names, email addresses, and affiliations (e.g.,
     employer) of key developers and major contributors.  Include both
@@ -406,20 +424,77 @@ package-publishing tokens,
     for more than five years, you need only to list such inactive
     contributors if they made substantial contributions.
 
-  - Chris Bedford, chris@doikayt.org. Founder and sole developer. Active since
-    November 2026. Affiliation: Doikayt Mobilization Labs; formerly Data
-    Lackey Labs.
+  - Chris Bedford
+        -  chris@doikayt.org. Founder and sole developer. 
+        -  Active since Octobe 2026. 
+        - Affiliation: Doikayt Mobilization Labs; formerly Data Lackey Labs.
 
   No other person has contributed to this repository.
+
+
 
 *** Please include any other pertinent information not given above that
     you feel we should review with your application.
 
-  - Give Up GitHub. This project is hosted on Codeberg, and has been from its
-    first commit. Our sister repositories are mid-migration. This one needs no
-    migration.
-  - Migration notes others can use. When we moved our sister repository
-    typescript-build-config to Codeberg we kept detailed tutorials for other
+
+  - In our answer (above) to your question of what why we are particularly
+    interested in Conservancy as a fiscal sponsor for write down a governance
+    model and recruit a second maintainer.
+
+  - We are actively working with other open source developers in creating 
+    new business models for monetizing a collaboratively developed open
+    software commons. 
+
+    Our position statement:
+        > https://codeberg.org/doikayt/writings
+
+    The developer commuity we are active in:
+        > occupysaas.com
+        > https://discord.com/invite/jZYA3r27tG   -- Worth checking out !
+
+
+  - Give Up GitHub: 
+    
+        We are currently migrating all of our  Github project 
+        to Codeberg and maintaining field notes to assist other 
+        development teams with this process.
+
+        In fact, the project referenced in this application grew out of 
+        a companion project we are working on that helps Typescript/Javascript
+        developers bootstrap and maintain their repos on Codeberg 
+        (via a mechanism that is easily adaptable to other 
+        ForgeJO/Gitea-style open git repo hubs).  The Typescript developer
+        community is our initial target due to its popularity, but it would be 
+        straightforward to  create variants for other ecosystems.
+
+        This note describes the tie-in between our Typescript layer and our
+        secure user management layer (a bit out of date since we factored out :
+
+https://codeberg.org/doikayt/typescript-build-config/src/branch/main/docs/token-handling-direction.md
+        
+
+
+
+
+
+I picked Typescript as a
+        target due to its popularity - although most of my work has been 
+        JVM-platform based.
+
+
+
+
+  - Codeberg Migration notes others can use. 
+
+    One of our goals in establishing our collective 
+
+    When we moved our sister repository
+    typescript-build-config to Codeberg we 
+
+    And we are writing detailed tutorials for other software teams on 
+    how they can migrate 
+
+ 
     organizations: onboarding and offboarding people, handling access tokens
     and secrets, and wiring repository events to CI and chat. They are in the
     CODEBERG_HOW_TO_ARTICLE directory of
@@ -427,6 +502,8 @@ package-publishing tokens,
     starting points are onboarding-a-new-user.md, offboarding-a-user.md and
     access-tokens.md. We would be glad to offer them for Conservancy's own
     Give Up GitHub guidance.
+
+
   - Where our CI runs. The repository's CI runs on Codeberg's Forgejo Actions,
     on a runner on the maintainer's own machine that polls Codeberg over
     outbound connections only. The release job is off until a repository
@@ -434,18 +511,22 @@ package-publishing tokens,
     point of failure and holds the secrets of every job it takes, which is the
     kind of risk this project exists to reduce. We plan to move to a hosted
     runner. [CONFIRM: date or service, if chosen.]
+
   - Why Conservancy, specifically. The project's reason to exist is the moment
     a maintainer leaves and a project must hand over its accounts safely.
     Conservancy and its member projects live that problem. We would like to
     learn from you how it plays out, and to be useful to you.
+
   - The license question is open, as described above. We would value
     Conservancy's guidance.
+
   - We are not asking Conservancy to fund development directly. We ask to be
     the home through which funds are raised and held, and for the chance to be
     your first pilot user.
 
 
 
+    
 
 
 
@@ -467,10 +548,10 @@ the project usually depends on one person who holds every
 
 
 
-      Our architecture is plugin-based. In the self-onboard phase new contributors
-      self identify: specifying anything from simply their email and other basic
-      contact 
-      information, to a detailed skills profile  (which would help an organization
+      Our architecture is plugin-based. In the self-onboard phase new
+      contributors self identify: specifying anything from simply their email
+      and other basic contact information, to a detailed skills profile  (which
+      would help an organization
 
 
     The key value proposition is security: all credentials are 
