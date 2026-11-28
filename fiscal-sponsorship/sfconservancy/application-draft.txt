@@ -9,15 +9,15 @@ Conservancy Application Questions:
 
     Our secure-user-mgt framework is designed to support software development
     teams that want enterprise-grade security discipline without enterprise
-    tooling complexity and expense. It is designed to provide:
+    tooling complexity and expense, and it provides for:
 
-    - secure onboarding and offboarding of contributors
-    - tracking of user metadata, with a focus on making it easy to revoke any
-      tracked credential 
+    - secure onboarding and offboarding of contributors;
+    - tracking of user metadata, with a focus on making it easier to revoke 
+      tracked credentials related to all no-longer needed services/resources;
     - succession: no single key-holder's absence can freeze the 
-      organization's ability to continue operations
+      organization's ability to continue operations;
     - expiry tracking with scheduled reminders, so that an expiring token 
-      (e.g., npm tokens) triggers a warning _before_ releases fail 
+      (e.g., an npm token) triggers a warning _before_ releases fail 
       due to  publishing lock outs.  
 
     Open source projects are an ideal first use case. Volunteers often 
@@ -30,7 +30,6 @@ Conservancy Application Questions:
 *** Why does your project want to join Conservancy?  Specifically, what
     benefits do you expect to take advantage of immediately and within a
     few years?
-
             
 
         Immediately:
@@ -48,6 +47,22 @@ Conservancy Application Questions:
          - Ability to hold funds in an earmarked Conservancy
           account would also mean that no money sits with an individual.
 
+        - Your Outreachy Internship is appealing to us, as we are currently 
+          paying interns from our remaining personal savings. We have 
+          very talented young engineers from both India  and  Africa helping
+          us out, and we think they might qualify.
+
+        - Finally: we align fully with your Give Up GitHub campaign! After we
+          learned about Codeberg from your site, we began migrating our
+          repositories and developing materials to guide other
+          development teams through the same process (more below). We would 
+          be happy to  contribute our migration materials 
+          to this campaign, if there is interest.
+
+
+        Within two years:
+
+
         - Conservancy's member projects fit the user profile we had in
           mind when we started developing our security layer: it 
           began as an in-house tool for our own open source work. 
@@ -58,46 +73,30 @@ Conservancy Application Questions:
               offboarding volunteers, tracking credentials and their expiry
               dates, and related capabilities described above.
 
-        - Your Outreachy Internship would be ideal for us, as we are currently paying 
-          interns from our personal savings. Meanwhile, we have a 
-          very talented your engineer from Ruwanda who we we are now
-          onboarding, and we would love to him to pay market wage++. He
-          believes in the project so is willing to accept what we can now offer, 
-          but Outreachy would open the door for us to pay him properly.
-          Regardless of your go / no-go on us as a project, if you think it 
-          is worthwhile for Alvin to apply as an individual to Outreachy, we would greatly
-          appreciate the guidance.
-         
-        - Finally: we align fully with your Give Up GitHub campaign! After we
-          learned about Codeberg from your site, we began migrating our
-          repositories and developing materials to guide other
-          development teams through the same process (more below). We want
-          to be part of any campaign that encourages migration to open
-          source.
-
-
-        Within a year or two:
-
         - Earmarked donations through Conservancy, with its tools and
           advice on raising funds, and a way for our users to support the
-          project.
+          project through _chartiable contributions_ and _grants_.
 
-        - Mentoring from Conservancy's directors, and its experience
-          with open soruce project leadership, as we formalize a governance
+        - Mentoring from Conservancy's directors as we formalize a governance
           structure within Conservancy and recruit a second senior maintainer.
 
-        - A way to take on paid setup and support work for organizations
-          outside Conservancy that can pay, without the project itself
-          becoming a commercial vendor. One option we are considering is a 
-          separate for-profit company that does the paid work, kept at arm's
-          length from the project: it would contribute only through
-          public pull requests, and the project's direction would be set
-          by its leadership committee under a governance structure within
-          Conservancy that we write with its help. Because the founder
-          would belong to both, we would want that structure to require
-          the founder to disclose the interest and step aside from
-          decisions that favor the company. We would value Conservancy's
-          advice on how to structure this.
+            - a key aspect of the governance / legal structure we seek to 
+              set up is that it would allow us to move beyond the _grants_
+              mentioned above, and permit us take on _paid_ setup and 
+              support work for organizations outside Conservancy, 
+              without the project itself becoming a commercial vendor
+              and thus jeapordizing its ability to seek tax deductible 
+              grants.
+
+            - one option might be a separate for-profit company 
+              that does the paid work, while being kept at arm's
+              length from steering the project. It would contribute only through
+              public pull requests. The project's direction would be set
+              by its leadership committee under a governance structure we
+              would establish with Conservancy's guidance.  And we 
+              would presumably under operate Conservancy's fiscal 
+              sponsorship umbrella.  Structuring the arms length part is an area
+              where we could definitely use help.
 
 
 
@@ -114,11 +113,12 @@ Conservancy Application Questions:
     print better.
 
     As far as pros and cons, we think Conservancy is the right home for 
-    this project as its focus is not on the _general_ benefit of 'accelerating social 
-    justice' (in Tides words), but is instead geared  to the _specific_ social benefit
-    of helping emerging organizations build  out an open source commons, and the _specific_
-    social goal of encouraging the adoption of ethical tech.  You can see our depth 
-    of commitment to this not only from our company site pages 
+    this project as its focus is not on the _general_ benefit of 'accelerating 
+    social justice' (in Tides words), but the _specific_ 
+    social benefits of a healthy and growing open software commons,   
+    and the _specific_ social goal of encouraging the adoption of ethical 
+    tech.  You can see our depth of commitment to both not only from our company 
+    site pages:
     [  https://www.doikayt.org/about.html ], but also evident in the wiki we have
     put together encouraging community curation of ethical tech alternatives:
     > https://wiki.doikayt.org/index.php/Main_Page
@@ -126,37 +126,46 @@ Conservancy Application Questions:
 
     The fit seems like a win-win to us.  We have a lot to offer new development 
     teams joining your portfolio who need security policies and automation support.  
-    At the same time, being able to conduct betas with a friendly sample of our initial
-    overall market, will provide us with valuable feedback. Equally attractive is 
-    Conservancy's ability to provide mentoring around IP issues.
+    At the same time, being able to conduct betas with a friendly sample of our 
+    initial overall market, will provide us with valuable feedback. 
+    Equally attractive is Conservancy's ability to provide mentoring 
+    around IP issues -- something the more general Tides-like programs do not offer.
     
 
 *** Please give a detailed description of the project.
 
-  secure-user-mgt is a set of automated procedures and policies, with scripts,
-  for a small organization that cannot afford an IT department. It covers
-  three needs:
+    The secure-user-mgt framework is comprised of a set of automated procedures 
+    and tuneable security policies that enable three key features:
 
-  - Onboarding and offboarding members. A new member submits their details
-    through a script, which proposes the change on a branch of the registry
-    for an approver to merge. When someone leaves, a script lists everything
-    that person held and prints what to revoke on each platform.
-  - Tracking credentials. A registry, which is a plain git repository of one
+  - Secure Onboarding and offboarding of members: A new member submits their details
+    through a script, which notifies an approver to run a process that  
+    promotes the update from its temporaray home in a staging branch on the repo 
+    into the main branch.  When someone leaves, another script lists all 
+    credentials that person held and prints what must be revoked on each platform.
+
+  - Tracking credentials: The registry, which is a plain git repository of one
     small file per member, records each token issued to each member with its
     expiry date, so that nothing is forgotten when someone leaves. A report
-    lists what is held and what is due. We plan to extend it to shared
-    credentials that belong to no member, such as a package registry's
-    publish token, and to send scheduled reminders, so that an expiring
-    token raises a warning before a release fails.
-  - Succession. Two named roles, an OWNER (usually the founder) and a DEPUTY,
+    lists what credentials require revocation. We plan to extend this to shared
+    credentials that belong to _no_ member  (such as a package registry's
+    publish token), and to send scheduled reminders, so that an expiring
+    token raises a warning before triggering a downstream failures in such 
+    phases as release publishing.
+
+  - Succession: Two named roles, an OWNER (usually the founder) and a DEPUTY,
     hold the keys. A written procedure covers handover when one of them
     leaves, and a second, stronger procedure rebuilds access to the OWNER's
     account from three of five secret shares if the OWNER cannot be reached.
     Which procedure to use, and when, is documented.
 
-  Diagram 1: the life of one member, from first day to last. The member's
-  own machine creates the tokens, because that takes the member's
-  credentials. The registry holds metadata only, never a secret.
+  Diagram 1: the life of one member, from first day to last. A procedure 
+  iniitated from the member's own machine is responsible for generating the tokens
+  (typically via API calls that authenticate with the involved service). 
+  This requires acquiring the member's credentials which our scripts obtain in an 
+  isolated manner: from the credentials vault. These process are designed to 
+  restrict the time window in which tokens are visible in the user's environment, 
+  and ensure secrets are not leaked into logs or terminal session history.
+  The registry holds metadata only, never a secret.
 
    Member               Registry            Administrator             Vault
       |                     |                     |                     |
@@ -191,8 +200,9 @@ Conservancy Application Questions:
       |<..........................................|                     |
       | [member revokes each]                     |                     |
 
-  Inviting someone and granting access need credentials that a member's
-  script must never hold, so the administrator's own account does the
+  The generation of invites to services and the granting of access  to those 
+  services requires credentials that a member's script must  
+  never hold, so the administrator's own account does the
   approval. Each step is drawn in more detail at:
 
     https://codeberg.org/doikayt/secure-user-mgt/src/branch/main/docs/lifecycle.md
