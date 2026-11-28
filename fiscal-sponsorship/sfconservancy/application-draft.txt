@@ -146,11 +146,12 @@ Conservancy Application Questions:
   - Tracking credentials: The registry, which is a plain git repository of one
     small file per member, records each token issued to each member with its
     expiry date, so that nothing is forgotten when someone leaves. A report
-    lists what credentials require revocation. We plan to extend this to shared
-    credentials that belong to _no_ member  (such as a package registry's
-    publish token), and to send scheduled reminders, so that an expiring
-    token raises a warning before triggering a downstream failures in such 
-    phases as release publishing.
+    lists the members by status. We plan to extend it to list the tokens each
+    member holds, and which would need revoking if they left, and to send
+    scheduled reminders for tokens near expiry. We also plan to cover shared
+    credentials that belong to _no_ member (such as a package registry's
+    publish token), so that an expiring token raises a warning before a
+    release fails.
 
   - Succession: Two named roles, an OWNER (usually the founder) and a DEPUTY,
     hold the keys. A written procedure covers handover when one of them
