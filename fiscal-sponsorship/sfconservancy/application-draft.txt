@@ -319,15 +319,15 @@ Conservancy Application Questions:
   collections for operations and finance. The scripts read secrets only for
   the operations collection, and never read the finance collection. 
   (Idea is to separate operational/admin responsibility from fiscal
-  responsibility). The code is organized in five small components, 
-  and only one of them runs the Bitwarden command line. 
+  responsibility). The code is organized in five components, each with
+  one job, and only one of them runs the Bitwarden command line.
   Its component diagram is at:
 
     https://codeberg.org/doikayt/secure-user-mgt/
             src/branch/main/docs/architecture.md
 
   Status: the design is complete and the implementation is under way. The
-  first commit was on 2 November 2026. Scripts exist for onboarding, approval,
+  first commit was on 2 November 2026. Commands exist for onboarding, approval,
   developer onboarding, offboarding and reporting, and have been tested
   against a mock vault and run by hand by the OWNER against a real one. The
   package is not yet published to npm. Sample plugins, starting with Codeberg,
@@ -513,8 +513,8 @@ Conservancy Application Questions:
   needed for its own accounts. It grew out of earlier work on standard release
   tooling for Typescript dev teams, which lives in separate repositories.
 
-  The community is a single person  since this is a work in progress.
-  The founder has written all the code in this 
+  The community is currently one person, the founder, because the project
+  began in November 2026. The founder has written all the code in this
   repository. We know of no forks and no disputes. The code has automated
   tests and is documented in depth. 
 
@@ -563,9 +563,9 @@ Conservancy Application Questions:
     coordinated and is the software that runs the service made fully
     available to your users?
 
-  No. The software is a set of scripts that each organization runs for itself
-  against its own vault. It is not a hosted service and we have no plan to
-  offer one.
+  No. The software is a command-line toolkit that each organization runs for
+  itself against its own vault. It is not a hosted service and we have no
+  plan to offer one.
 
 *** If your project runs on Linux-based systems, please list all the
     distributions that include your project, and what "repository area"
@@ -614,7 +614,8 @@ Conservancy Application Questions:
     lead you to believe your userbase is of a particular size (e.g., post
     counts to your user mailing list)?
 
-  Just our own organization. 
+      Currently our own organization, which uses the implemented portions
+      for its own accounts. We are looking for pilot teams.
 
 *** Please list the names, email addresses, and affiliations (e.g.,
     employer) of key developers and major contributors.  Include both
@@ -630,8 +631,8 @@ Conservancy Application Questions:
 
   - Chris Bedford
         -  chris@doikayt.org. Founder and sole developer. 
-        -  Active since Octobe 2026. 
-        - Affiliation: Doikayt Mobilization Labs; formerly Data Lackey Labs.
+        -  Active since October 2026. 
+        -  Affiliation: Doikayt Mobilization Labs; formerly Data Lackey Labs.
 
   No other person has contributed to this repository.
 
@@ -640,26 +641,21 @@ Conservancy Application Questions:
 *** Please include any other pertinent information not given above that
     you feel we should review with your application.
 
-
-  - In our answer (above) to your question of what why we are particularly
-    interested in Conservancy as a fiscal sponsor for write down a governance
-    model and recruit a second maintainer.
-
   - We are actively working with other open source developers in creating 
     new business models for monetizing a collaboratively developed open
     software commons. 
 
-    Our position statement:
-        > https://codeberg.org/doikayt/writings
+        Our position statement:
+            > https://codeberg.org/doikayt/writings
 
-    The developer commuity we are active in:
-        > occupysaas.com
-        > https://discord.com/invite/jZYA3r27tG   -- Worth checking out !
+        The developer commuity we are active in:
+            > occupysaas.com
+            > https://discord.com/invite/jZYA3r27tG   -- Worth a look ! 
 
 
   - Give Up GitHub: 
     
-        We are currently migrating all of our  Github project 
+        We are currently migrating all of our  Github projects
         to Codeberg and maintaining field notes to assist other 
         development teams with this process.
 
@@ -672,130 +668,9 @@ Conservancy Application Questions:
         straightforward to  create variants for other ecosystems.
 
         This note describes the tie-in between our Typescript layer and our
-        secure user management layer (a bit out of date since we factored out :
+        secure user management layer (slightly out of date):
 
-https://codeberg.org/doikayt/typescript-build-config/src/branch/main/docs/token-handling-direction.md
+            https://codeberg.org/doikayt/typescript-build-config/
+                        src/branch/main/docs/token-handling-direction.md
         
-
-
-
-
-
-We picked TypeScript as a
-        target due to its popularity, although most of the founder's work
-        has been JVM-based.
-
-
-
-
-  - Codeberg Migration notes others can use. 
-
-    One of our goals in establishing our collective 
-
-    When we moved our sister repository
-    typescript-build-config to Codeberg we 
-
-    And we are writing detailed tutorials for other software teams on 
-    how they can migrate 
-
- 
-    organizations: onboarding and offboarding people, handling access tokens
-    and secrets, and wiring repository events to CI and chat. They are in the
-    CODEBERG_HOW_TO_ARTICLE directory of
-    https://codeberg.org/doikayt/typescript-build-config, and the best
-    starting points are onboarding-a-new-user.md, offboarding-a-user.md and
-    access-tokens.md. We would be glad to offer them for Conservancy's own
-    Give Up GitHub guidance.
-
-
-  - Where our CI runs. The repository's CI runs on Codeberg's Forgejo Actions,
-    on a runner on the maintainer's own machine that polls Codeberg over
-    outbound connections only. The release job is off until a repository
-    variable turns it on. A single runner on one person's machine is a single
-    point of failure and holds the secrets of every job it takes, which is the
-    kind of risk this project exists to reduce. We plan to move to a hosted
-    runner. [CONFIRM: date or service, if chosen.]
-
-  - Why Conservancy, specifically. The project's reason to exist is the moment
-    a maintainer leaves and a project must hand over its accounts safely.
-    Conservancy and its member projects live that problem. We would like to
-    learn from you how it plays out, and to be useful to you.
-
-  - The license question is open, as described above. We would value
-    Conservancy's guidance.
-
-  - We are not asking Conservancy to fund development directly. We ask to be
-    the home through which funds are raised and held, and for the chance to be
-    your first pilot user.
-
-
-
-    
-
-
-
-
-------  ATTIC
-
-
-
-
-
-the project usually depends on one person who holds every
-    credential: the git host, the package registry, the domain, the bank. If
-    that person burns out, leaves or disappears, the project risks being locked
-    out of its own accounts. Automated tracking and revocation of credentials
-    reduces the volunteer hours each departure costs.
-
-        
-
-
-
-
-      Our architecture is plugin-based. In the self-onboard phase new
-      contributors self identify: specifying anything from simply their email
-      and other basic contact information, to a detailed skills profile  (which
-      would help an organization
-
-
-    The key value proposition is security: all credentials are
-    stored in a secure vault. We chose Bitwarden, whose command line and
-    most of whose server are open source (see the dependency paragraph
-    below for the exact licenses).
-
-
-
-
-
-, and in practice a proprietary service can
-  then decide what happens to it. The project gives these teams free,
-  documented, tested procedures and scripts to share credentials safely, to
-  revoke them when someone leaves, and to survive the loss of the one
-  key-holder.
-
-  It is deliberately plain. The membership registry is a git repository, with
-  no server to run. The scripts need only Node.js, git and the Bitwarden
-  command line, and have no other runtime dependencies. The code is hosted on
-  Codeberg. Token handling for a service such as Codeberg's Forgejo is a small
-  plugin that anyone can write.
-
-  We want to be straightforward about one dependency: the shared vault is
-  Bitwarden. The command line the scripts call, `bw`, is free software
-  (GPL-3.0), and Bitwarden's server is mostly AGPL-3.0, with some enterprise
-  features under a source-available license that is not open source. The
-  scripts do not name Bitwarden's hosted service anywhere: they call `bw`, and
-  `bw` can be pointed at any Bitwarden-compatible server, including a
-  self-hosted one such as Vaultwarden (AGPL-3.0). We have not tested that, and
-  the framework's design assumes the limits of a free Bitwarden organization.
-  If running against Bitwarden's commercial cloud is a deal breaker for
-  Conservancy, we are willing to test and document a fully free setup. We
-  would like Conservancy's view on whether that is needed.
-
-  The framework runs on a free Bitwarden organization. Our recommended
-  setup adds a Premium subscription on the OWNER's account, a small yearly
-  fee, which enables emergency access for recovery. A team that wants to
-  pay nothing can use the other route, a quorum of five people holding
-  offline shares, which needs no subscription but takes more people. We
-  would work out other arrangements with such teams in a pilot.
-
 
