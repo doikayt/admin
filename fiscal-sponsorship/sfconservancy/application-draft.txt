@@ -136,24 +136,28 @@ Conservancy Application Questions:
 *** Please give a detailed description of the project.
 
     The secure-user-mgt framework is comprised of a set of automated procedures 
-    and tuneable security policies that enable three key features:
+    and tuneable security policies that enable three key features (illustrated
+    by the sequence diagrams below):
 
   - Secure Onboarding and offboarding of members: A new member submits their
-    details through a script, which pushes them to a staging branch on the
-    registry. A hook on the registry notifies an approver, who runs a command
-    that merges the update into the main branch. When someone leaves, another
-    script lists all credentials that person held and prints what must be
-    revoked on each platform.
+    details through a script (A), which pushes them to a staging branch on the
+    registry. Hooks on the registry notify an approver, who (B) runs a command
+    that merges the update into the main branch, then the onboarding steps for
+    each service the member needs. When someone leaves, another script (D)
+    lists all credentials that person held and prints what must be revoked on
+    each platform.
 
   - Tracking credentials: The registry, which is a plain git repository of one
     small file per member, records each token issued to each member with its
     expiry date, so that nothing is forgotten when someone leaves. A report
-    lists the members by status. We plan to extend it to list the tokens each
-    member holds, and which would need revoking if they left, and to send
-    scheduled reminders for tokens near expiry. We also plan to cover shared
-    credentials that belong to _no_ member (such as a package registry's
-    publish token), so that an expiring token raises a warning before a
-    release fails.
+    lists the members by status: pending (submitted, but not yet approved and
+    fully onboarded), active, or offboarded (left, with the date). A member
+    whose onboarding failed stays pending until someone fixes it. We plan to
+    extend the report to list the tokens each member holds, and which would
+    need revoking if they left, and to send scheduled reminders for tokens near
+    expiry. We also plan to cover shared credentials that belong to _no_
+    member (such as a package registry's publish token), so that an expiring
+    token raises a warning before a release fails.
 
   - Succession: Two named roles, an OWNER (usually the founder) and a DEPUTY,
     hold the keys. A written procedure covers handover when one of them
@@ -224,7 +228,7 @@ Conservancy Application Questions:
        ------------------------------------------------------
 
   Diagram 2: creating and storing a member's tokens. Platform-specific
-  plugins (the adapters) make the tokens, and every value goes straight into
+  plugins (the adapters) generate the tokens, and every value goes straight into
   the vault. Some platforms show a token only once, so if a store fails, the
   script revokes every token it has made and stops, leaving nothing live
   that is not safely kept.
@@ -253,14 +257,19 @@ Conservancy Application Questions:
 
        ------------------------------------------------------
 
-  Plugins. Everything specific to one service lives in a plugin: a small
-  executable file with a written contract and a contract test, which anyone
-  can write. Two kinds run during onboarding. A token adapter (Diagram 2)
-  runs on the new member's machine and creates that member's tokens on a
-  platform. An onboarding step runs afterwards, on the administrator's
-  machine, once for each service the member needs, such as a team, a
-  mailing list or a chat room. The member becomes active only if every step
-  succeeds. A third kind, a notifier, tells the administrator that a
+  Plugins. Everything specific to one service lives in a plugin: an
+  executable file, in any language, that follows a short written contract
+  covering what it reads, what it prints and its exit code. Anyone can
+  write one. 
+
+  Two kinds run during onboarding. A token adapter (Diagram 2)
+  runs on the new contributor's machine and creates that contributor's tokens 
+  on a platform. An onboarding step runs afterwards, on the administrator's
+  machine, once for each service the contributor needs, such as membership
+  on some  team, an invite to a  mailing list or a chat room. The contributor 
+  becomes active only if every step succeeds. 
+
+  A third kind of plugin, a notifier, tells the administrator that a
   submission has arrived. An organization writes its own plugins or copies
   ours.
 
@@ -279,7 +288,8 @@ Conservancy Application Questions:
   the account is rebuilt only when three of five named holders combine
   secret shares kept offline. That suits projects under pressure, for
   example ones that work against powerful opponents, state actors among
-  them, who might coerce, bribe or compromise a single contact.
+  them, who might coerce, bribe or compromise a single contact (usually
+  DEPUTY) to open a credentials vault.
 
     Who is leaving, or cannot be reached?
     |
@@ -307,9 +317,11 @@ Conservancy Application Questions:
 
   The shared secrets live in a Bitwarden organization with separate
   collections for operations and finance. The scripts read secrets only for
-  the operations collection, and never read the finance collection. The code
-  is organized in five small components, and only one of them runs the
-  Bitwarden command line. Its component diagram is at:
+  the operations collection, and never read the finance collection. 
+  (Idea is to separate operational/admin responsibility from fiscal
+  responsibility). The code is organized in five small components, 
+  and only one of them runs the Bitwarden command line. 
+  Its component diagram is at:
 
     https://codeberg.org/doikayt/secure-user-mgt/
             src/branch/main/docs/architecture.md
@@ -335,9 +347,13 @@ Conservancy Application Questions:
   The project as a whole is MIT licensed. There is no code under any other
   license in the repository, and the project has no runtime dependencies. Its
   six development dependencies are installed from npm under their own
-  licenses. [CONFIRM: no vendored third-party source.]
+  licenses.  We chose MIT because the organizations we aim to help are small,
+  usually have no lawyer, and adopt a tool more readily when its license is
+  short and its only condition is keeping the copyright notice. We would
+  like Conservancy's advice on whether it fits the project best.
 
-  Our detailed guides to secure credentials management  constitute
+
+  Our detailed guides on secure credentials management  constitute
   a large part of the project. That documentation is covered by the same
   MIT license today, and we would gladly change it to CC BY-SA or any
   documentation license Conservancy prefers. We would also like to ask whether
@@ -347,26 +363,28 @@ Conservancy Application Questions:
   is willing to adopt whichever license Conservancy recommends, copyleft or
   permissive, before other contributors join. The notice in the LICENSE file
   currently names "doikayt", which is not a legal entity, and we will correct
-  it. We chose MIT because the organizations we aim to help adopt tools
-  without a lawyer. We would like Conservancy's advice on whether it fits the
-  project best.
+  it. 
 
 *** Please give us your roadmap and plans for future development of the
     project, including both code and community plans.
 
   Code:
 
-  - Publish the package to npm, and ship sample plugins that organizations can
-    copy and adapt, starting with a mail notifier and a Codeberg token
-    adapter.
-  - Build reminders for tokens near expiry, run on the git host's own
-    scheduler, so that expiry is flagged and not just recorded.
-  - Build a command to rotate a shared token in a safe order, and a check that
-    runs after installation.
-  - Study whether to support teams of more than two people, who outgrow a free
-    Bitwarden organization. Not decided.
-  - Test the scripts against a self-hosted, fully free Bitwarden-compatible
-    server, if that proves necessary. Not yet done.
+  Done: the registry, and the commands for onboarding, approving and
+  offboarding members. Also done: the member report, the credential
+  commands that read secrets from the vault, the plugin contract for token
+  adapters, onboarding steps and notifiers, and the written recovery
+  procedures, including a tested emergency-access recovery.
+
+  Planned: the remaining design is written up in docs/future-plans.md, and
+  it still has to be built. In short, we will publish the package to npm
+  and ship sample plugins that organizations can copy (a mail notifier and
+  a Codeberg token adapter first). We will add expiry reminders, a safe
+  order for rotating shared tokens, and a token inventory for the
+  administrator. Steps that wait on a person, and offboarding steps, are
+  also planned. Questions still open include support for teams of more than
+  two people, and testing against a self-hosted Bitwarden-compatible
+  server.
 
   Community:
 
@@ -374,6 +392,13 @@ Conservancy Application Questions:
     where they get stuck and addressing any issues (including documentation.) 
   - Recruit a second maintainer and write contributor guidelines so that the
     project does not rest on one person.
+
+   - Partnerships:
+
+    Vendors:
+       We will be applying to become a technology partner with Bitwarden
+
+
 
 *** Please give us the main link to the projects primary website.
 
@@ -387,19 +412,21 @@ Conservancy Application Questions:
     https://codeberg.org/doikayt/secure-user-mgt.git
 
 
+
 *** Have you ever had funds held by the project, or by any individual on
     behalf of the project?  How and for what did you spend those funds?
     Are there funds remaining?  If so, who is holding them now?
 
-  Project costs to date have been paid personally by me with 
-  no other individual involved.
+      Project costs to date have been paid personally by the founder, with
+      no other individual involved.
 
-  Expenses have been primarily software licenses and subscriptions
-  (Intellij IDEA, Proton Mail, Claude), Hosting fees, Internet 
-  and mobile access, 
+      Expenses have been primarily software licenses and subscriptions
+      (IntelliJ IDEA, Proton Mail, Claude), hosting fees, and internet
+      and mobile access.
 
-  I have two years worth of savings left, but anticipate grants
-  will come in by Q1 27, and revenues from operations in Q2.
+      The founder has two years' worth of savings left, but we anticipate
+      that grants will come in by Q1 2027, and revenue from operations in
+      Q2.
 
 
 *** Do you have any ongoing fundraising programs for your project?  How do
@@ -407,12 +434,18 @@ Conservancy Application Questions:
     currently?  Where do you expect most of your donor base to be
     geographically?
 
-  No ongoing fundraising programs currently. 
+    Yes. This was our ad looking for someone to help with grant writing. 
+    It is not active now as we found Alvin
+    (our software engineering intern working out of Rwanda) >
+        https://www.idealist.org/admin/
+            0e9c63a154644feebacd23e234607222/internships/
+                65452960303c4bf697e67591da62446a
+    We will be training Alvin in how to write grants, which we will
+    apply for once we have a fiscal sponsor.
+   
 
-  We will apply for grants once we have a fiscal sponsor, 
-
-  Currently no money is brought in. We expect most donors and
-  funders to be in the United States. 
+    Currently no money is brought in. We expect most donors and
+    funders to be in the United States. 
 
 *** Going forward, once inside Conservancy, how do you expect to spend funds
     that you raise?  What types of activity do you want to ask Conservancy to
@@ -452,7 +485,7 @@ Conservancy Application Questions:
         typescript-build-config/
             src/branch/main/assets/image/doikayt-logo.png
 
-  I created it with Claude, an AI assistant from Anthropic, in 
+  We created it with Claude, an AI assistant from Anthropic, in 
   around July of 2026. 
 
   We have not assigned a license to it. Because the copyright status of
@@ -478,25 +511,26 @@ Conservancy Application Questions:
 
   The project began on 2 November 2026, from the procedures our organization
   needed for its own accounts. It grew out of earlier work on standard release
-  tooling for small teams, which lives in separate repositories.
+  tooling for Typescript dev teams, which lives in separate repositories.
 
-  The community is a single person. The founder has written all the code in
-  this repository. We know of no forks and no disputes. The code has automated
-  tests and is documented in depth, but we are candid that the community is
-  not healthy in the usual sense: the project depends on one maintainer, and
-  has done so for only a few weeks. That is the main reason we want a home
-  that can help us fix it.
+  The community is a single person  since this is a work in progress.
+  The founder has written all the code in this 
+  repository. We know of no forks and no disputes. The code has automated
+  tests and is documented in depth. 
 
 *** Please explain how your project is governed.  Who makes the decisions
     in the project?  How do you resolve disputes, particularly about
     non-code issues?
 
-  The founder makes all decisions. No disputes have arisen. We know this is
-  not enough for a project that wants to outlast its founder. We intend to
-  adopt a written governance model, with Conservancy's help, covering
-  contributors, decisions, disputes and succession. The project's own subject,
-  handing control over safely when a key person leaves, applies to the project
-  itself.
+  The founder currently makes all decisions, so no disputes have arisen. 
+  Longer term we want to come up with a formal way of pushing decision
+  making power to our contributors, as they earn more and more 
+  trust from the core team. We have sketched out how we plan to do 
+  this, here:
+
+    https://codeberg.org/doikayt/writings#token-based-delegated-authority
+
+
 
 *** Does your project distribute binary (pre-compiled) software of any type?
     If so, what form does this take are all binaries reproduciblely buildable
@@ -539,8 +573,15 @@ Conservancy Application Questions:
     distributions, please tell us why you believe your project hasn't been
     packaged yet.
 
-  None. It is not yet published, and it is a small set of command-line scripts
-  for Node.js. We have not asked any distribution to package it.
+      None. The framework is not yet published, and since the code part
+      is primarily a command-line toolkit for Node.js with no 
+      runtime dependencies, we think our natural distribution channel 
+      is npm (a Javascript ecosystem package registry) and 
+      not a Linux distribution. We are not averse to being included in any 
+      distribution, but at this time do not fully understand the process, 
+      or benefits.
+
+
 
 *** Does your project have any existing for-profit or non-profit
     affiliations, funding relationships, or other agreements between the
@@ -552,18 +593,22 @@ Conservancy Application Questions:
 
   - Doikayt Mobilization Labs: the unincorporated collective the founder runs,
     which hosts the project and its sister repositories.
+
   - Data Lackey Labs: the founder's former solo consulting practice (backend
     and data pipeline work for commercial clients), now closed. It has no
     ongoing clients related to this project.
-  - OccupySaaS: a volunteer collective building an open-source,
-    Auth0-compatible identity server called ZeroAuthy, of which the founder is
-    a member. We have no formal agreement. Some procedures in secure-user-mgt
-    may be offered to its adopters.
-  - Other fiscal sponsors, as above.
+
+  - OccupySaaS.com: a volunteer collective building an open-source,
+    Auth0-compatible identity server called ZeroAuthy, among other projects.
+    The founder is a member. We have no formal agreement.  
+    Some procedures in secure-user-mgt may be offered to its adopters.
+
+  - Other fiscal sponsors, as above (Tides).
+
   - Possible future: if the setup service grows, the founder may form a
     separate entity for paid work. We would ask Conservancy's advice first.
 
-  The project has no funding relationships today.
+  - The project has no funding relationships today.
 
 *** Approximately how many users does your project have, and what items
     lead you to believe your userbase is of a particular size (e.g., post
@@ -636,9 +681,9 @@ https://codeberg.org/doikayt/typescript-build-config/src/branch/main/docs/token-
 
 
 
-I picked Typescript as a
-        target due to its popularity - although most of my work has been 
-        JVM-platform based.
+We picked TypeScript as a
+        target due to its popularity, although most of the founder's work
+        has been JVM-based.
 
 
 
@@ -713,10 +758,10 @@ the project usually depends on one person who holds every
       would help an organization
 
 
-    The key value proposition is security: all credentials are 
-    are stored in a secure vault (we chose Bitwarden
-
-    why.?  it is sort of open source.. help me explain this
+    The key value proposition is security: all credentials are
+    stored in a secure vault. We chose Bitwarden, whose command line and
+    most of whose server are open source (see the dependency paragraph
+    below for the exact licenses).
 
 
 
