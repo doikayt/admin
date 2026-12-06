@@ -147,7 +147,7 @@ Conservancy Application Questions:
     by the sequence diagrams below):
 
   - Secure onboarding and offboarding of members: A new member submits their
-    details through a script (A), which invokes a serious of platform specific
+    details through a script (A), which invokes a series of platform specific
     adapters that use member suplied credentials to various platforms to
     mint access tokens to those platforms, and which then return just the names 
     of those tokens (no secret values). All of the preceding, plus other user 
