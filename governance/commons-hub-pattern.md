@@ -1463,7 +1463,7 @@ we see that mechanization still drags the
 *rate of profit* down toward the same floor. As $q \to \infty$,
 $p' \to 0$, machinery transfers *value*; it doesn't create it — only
 $v$, *living labor*, does.
-So the more of production that shifts from $v$ to $c$, the more the
+So the greater the shift from $v$ to $c$, the more the
 denominator
 outruns anything the numerator can do about it. Push automation far
 enough and the rate of profit trends toward zero even as exploitation intensifies
