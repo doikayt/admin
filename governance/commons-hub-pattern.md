@@ -128,7 +128,7 @@ In terms of our two opening questions our model's answers are:
 - Who governs: day to day, the contributors to the commons themselves -- through
   [token-based delegated authority](#token-based-delegated-authority)
   that vests with earned trust and decays on inactivity (rather than
-  accumulating into permanent control). Mission and policy stay with each Satellite's Board.
+  calcifying into permanent control). Mission and policy stay with each Satellite's Board.
 
 - Who benefits: the people who did the work on a given funded
   program, by their own [equally-weighted vote through a
