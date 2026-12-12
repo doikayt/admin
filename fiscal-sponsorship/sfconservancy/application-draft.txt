@@ -148,8 +148,8 @@ Conservancy Application Questions:
 
   - Secure onboarding and offboarding of members: A new member submits their
     details through a script (A), which invokes a series of platform specific
-    adapters that use member suplied credentials to various platforms to
-    mint access tokens to those platforms, and which then return just the names 
+    adapters that use member suplied credentials to designated platforms which
+    then mint access tokens to those platforms, and which then return just names
     of those tokens (no secret values). All of the preceding, plus other user 
     metadata (email, custom info collected by org) is then  
     pushed to a staging branch of the git repo that constitutes the metadata
@@ -275,22 +275,24 @@ Conservancy Application Questions:
   covering what it reads, what it prints and its exit code. 
   Two kinds run during onboarding. A token adapter (Diagram 2)
   runs on the new contributor's machine and creates that contributor's tokens 
-  on a platform. A plugin that implements an onboarding step runs afterwards, on the 
-  admin's machine, once for each service the contributor needs, such as membership
-  on some team, an invite to a mailing list or a chat room. The contributor 
-  becomes active only if every step succeeds. 
+  on a platform. A plugin that implements an onboarding step runs afterwards, 
+  on the admin's machine, once for each service the contributor needs, 
+  such as membership on some team, an invite to a mailing 
+  list or a chat room. The contributor becomes active only if every 
+  step succeeds. 
 
-  A third kind of plugin, a notifier (see 'hook notifies' in first diagram), tells the amdin
-  that a submission arrived. An organization writes its own plugins,
-  copies and modifies our samples, or (in the future) selects a community contributed
-  plugin.
+  A third kind of plugin, a notifier (see 'hook notifies' in first diagram), 
+  tells the amdin that a submission arrived. An organization writes its own 
+  plugins, copies and modifies our samples, or (in the future) selects a 
+  community contributed plugin.
 
   We plan to ship sample plugins in the package, starting with a mail
   notifier and a token adapter for Codeberg, where our own repositories now
-  live. The latter adapter will create and revoke a member's Codeberg access tokens.
+  live. The latter adapter will create and revoke a member's Codeberg 
+  access tokens.
 
-  Diagram 3: succession. The run book to follow depends on who is leaving or cannot
-  be reached. For the OWNER's account the usual route is Bitwarden's
+  Diagram 3: succession. The run book to follow depends on who is leaving or 
+  cannot be reached. For the OWNER's account the usual route is Bitwarden's
   emergency access: the OWNER names a trusted contact, who can request the
   account and take it over after a wait  (which the OWNER can shorten by
   approving or end by rejecting.)  We tested and verified this by hand. 
@@ -362,9 +364,9 @@ Conservancy Application Questions:
   license in the repository, and the project has no runtime dependencies. Its
   six development dependencies are installed from npm under their own
   licenses. We chose MIT because the organizations we aim to help are small,
-  usually have no lawyer, and tend to adopt a tool more readily when its license is
-  short and its only condition is keeping the copyright notice. We would
-  like Conservancy's advice on whether it fits the project best.
+  usually have no lawyer, and tend to adopt a tool more readily when its 
+  license is short and its only condition is keeping the copyright notice. We 
+  would appreciate Conservancy's advice on whether it fits the project best.
 
 
   Our detailed run books   constitute a large part of the project. 
@@ -391,9 +393,10 @@ Conservancy Application Questions:
   procedures, including a tested emergency-access recovery.
 
   Planned: the remaining implementation is written up in 
-    > https://codeberg.org/doikayt/secure-user-mgt/src/branch/main/docs/future-plans.md
-  This covers what remains to be built. In short, we will publish the package to npm
-  and ship sample plugins that organizations can copy (a mail notifier and
+    > https://codeberg.org/doikayt/secure-user-mgt/
+                    src/branch/main/docs/future-plans.md
+  This covers what remains to be built. In short, we will publish the package to
+  npm and ship sample plugins that organizations can copy (a mail notifier and
   a Codeberg token adapter first). We will add expiry reminders, a safe
   order for rotating shared tokens, and a token inventory for the
   administrator. Steps that wait on a person, and offboarding steps, are
@@ -567,8 +570,9 @@ Conservancy Application Questions:
   We plan to offer a fixed-price
   setup service for teams that can pay: help setting up the vault and
   registry, a rehearsal of the recovery procedures, and support for rotating
-  tokens when they expire. For organizations that cannot pay, we would consider providing 
-  help at no charge. We would like Conservancy's guidance on how to structure this so that
+  tokens when they expire. For organizations that cannot pay, we would 
+  consider providing help at a discounted rate. We would 
+  like Conservancy's guidance on how to structure this so that
   the software stays free, the paid work stays separate from the project and
   member projects are treated fairly.
 
@@ -589,7 +593,8 @@ Conservancy Application Questions:
 
       None. The framework is not yet published, and since the code part
       is primarily a command-line toolkit for Node.js with no 
-      runtime dependencies (plus the runbooks), we think our natural distribution channel 
+      runtime dependencies (plus the runbooks), we think our natural 
+      distribution channel 
       is npm (a JavaScript ecosystem package registry) and 
       not a Linux distribution. We are not averse to being included in any 
       distribution, but at this time do not fully understand the process 
@@ -677,8 +682,9 @@ Conservancy Application Questions:
         a companion project we are working on that helps TypeScript/JavaScript
         developers bootstrap and maintain their repos on Codeberg 
         (via a mechanism that is easily adaptable to other 
-        Forgejo/Gitea-style open git repo hubs).  For this particular project, the 
-        TypeScript developer community is our initial target due to its popularity, but it 
+        Forgejo/Gitea-style open git repo hubs).  For this particular project, 
+        the TypeScript developer community is our initial target due to its 
+        popularity, but it 
         would be straightforward to create variants for other ecosystems.
 
         This note describes the tie-in between our TypeScript layer and our
