@@ -1,6 +1,11 @@
 # A Primer on Not-For-Profit Fundraising for GPL Open Source Projects
 
-**Assumptions:** This primer assumes the founder is pursuing a strictly non-commercial, not-for-profit structure, incorporating or operating in **California**, and intends to release **all project code under the GPL**.
+**Assumptions:** This primer assumes the founder is pursuing a strictly 
+non-commercial, not-for-profit structure, incorporating or operating in **California**, 
+and intends to release **all project code under the GPL**.  We developed this 
+primary assuming that the majority of our overseas compensated contributors 
+reside in African countries.
+
 
 ### Agenda / Executive Summary
 
